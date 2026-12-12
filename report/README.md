@@ -9,14 +9,14 @@
 ## Video demo
 
 Dài 1–2 phút, có đủ: một câu trả lời đúng, một câu ngoài phạm vi bị từ chối, một lần ngắt lời bot.
-Đặt quyền *Bất kỳ ai có đường liên kết đều xem được*.
+Đặt quyền _Bất kỳ ai có đường liên kết đều xem được_.
 
-Link video: <dán link Google Drive vào đây>
+Link video:https://drive.google.com/file/d/1Je1G0jlc3Ak0QC2lPTzfmxu8JFPa2pRk/view?usp=sharing
 
 ## Khai báo sử dụng AI
 
-| Công cụ | Dùng cho phần nào |
-| --- | --- |
-| Antigravity (Gemini) | Gợi ý domain, soạn nháp `knowledge/faq.md` và `eval/questions.json`, tổng hợp số liệu đo thật từ `logs/transcript-*.jsonl` vào `ARCHITECTURE.md` và `docs/EVALUATION.md` |
+| Công cụ              | Dùng cho phần nào                                                                                                                                                                                                    |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Antigravity (Gemini) | Gợi ý domain, soạn nháp `knowledge/faq.md` và `eval/questions.json`, tổng hợp số liệu đo thật từ `logs/transcript-*.jsonl` vào `ARCHITECTURE.md` và `docs/EVALUATION.md`, kiểm tra QA và hoàn thiện tài liệu nộp bài |
 
 Không dùng AI thì ghi "Không sử dụng".
