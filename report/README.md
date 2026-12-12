@@ -2,9 +2,9 @@
 
 ## Người nộp
 
-- Họ tên và MSSV (hoặc tên nhóm):
-- Lớp (L3A / L3B):
-- Domain đã chọn:
+- Họ tên và MSSV (hoặc tên nhóm): Nguyễn Nam Khánh — 2A202603398
+- Lớp (L3A / L3B): L3A
+- Domain đã chọn: Sổ tay sinh viên & Quy chế học vụ
 
 ## Video demo
 
@@ -17,6 +17,6 @@ Link video: <dán link Google Drive vào đây>
 
 | Công cụ | Dùng cho phần nào |
 | --- | --- |
-| | |
+| Antigravity (Gemini) | Gợi ý domain, soạn nháp `knowledge/faq.md` và `eval/questions.json`, tổng hợp số liệu đo thật từ `logs/transcript-*.jsonl` vào `ARCHITECTURE.md` và `docs/EVALUATION.md` |
 
 Không dùng AI thì ghi "Không sử dụng".
