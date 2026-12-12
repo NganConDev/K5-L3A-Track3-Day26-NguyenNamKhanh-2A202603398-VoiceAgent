@@ -11,9 +11,9 @@ Mô tả luồng từ âm thanh người dùng đến âm thanh trả lời, g�
 TTS và nơi ghi transcript. Sửa sơ đồ nếu bạn thay đổi pipeline.
 
 ```text
-Mic ─► WebRTC ─► VAD ─► STT ─► LLM ◄──► search_knowledge
+Mic ─► WebRTC ─► VAD ─► STT ─► LLM ◄──► search_knowledge / get_schedule
                                 │
-Loa ◄── WebRTC ◄──────── TTS ◄──┘
+Loa ◄── WebRTC ◄──────── TTS ◄──┘   (LatencyObserver ghi latency_s vào transcript JSONL)
 ```
 
 **Domain:** Hỏi đáp Sổ tay sinh viên & Quy chế học vụ (đăng ký tín chỉ, rút/đổi môn, học phí, học bổng, cảnh báo học vụ, bảo lưu, học lại/cải thiện, chuyên cần/hoãn thi/phúc khảo, thực tập, chuẩn ngoại ngữ, tốt nghiệp, thẻ sinh viên, ký túc xá, bảng điểm, điểm rèn luyện, hỗ trợ IT/LMS).
@@ -65,3 +65,12 @@ Kết luận cấu hình chốt và trade-off: Chọn cấu hình **#2** (`VAD_S
 ## 6. Reproducibility
 
 - Python 3.13 · `pipecat-ai` 1.18.0 (`onnxruntime` 1.23.2 trên macOS x86_64) · macOS 13.7.5 (Intel x86_64) · Chạy local qua `voice-agent run` (`http://localhost:7860/client`).
+
+## 7. Mở rộng nâng cao (Bonus B & C)
+
+- **Bonus C — Đo latency tự động (`src/voice_agent/latency.py`, `transcript.py`, `cli.py`, `bot.py`):**
+  - `LatencyObserver(BaseObserver)` theo dõi `UserStoppedSpeakingFrame` và `BotStartedSpeakingFrame` (với `observe_every_push=False`), tính độ trễ từng lượt bằng `time.monotonic()` và ghi bản ghi `{"type": "latency", "user_stopped_ts", "bot_started_ts", "latency_s"}` vào `logs/transcript-*.jsonl`.
+  - Lệnh `voice-agent latency <paths...>` đọc các file JSONL, bỏ qua dòng lỗi/thiếu dữ liệu một cách an toàn và in số lượt, giá trị trung bình (`mean`) và `p90`.
+- **Bonus B — Tool thứ hai `get_schedule(date)` (`src/voice_agent/tools.py`, `knowledge/schedule.json`, `prompts.py`, `bot.py`):**
+  - `get_schedule(date, schedule_path)` đọc dữ liệu lịch học vụ từ `knowledge/schedule.json`, hỗ trợ `"today"`, `"tomorrow"` và `YYYY-MM-DD`.
+  - System prompt phân tách rõ: câu hỏi quy định chung gọi `search_knowledge`, câu hỏi lịch/sự kiện theo ngày gọi `get_schedule`; vẫn giữ nguyên quy tắc từ chối khi `found=false`.

@@ -48,3 +48,17 @@ Retrieval accuracy: 100% (18/18)
 1. **STT nhận nhầm sang ngôn ngữ khác (tiếng Lào/Thái) ở câu 8, 12 và 18:** `gpt-4o-transcribe` đôi khi nhận nhầm đoạn âm thanh ngắn hoặc phát âm chưa rõ thành chữ Lào/Thái (khiến câu 8 bị lỡ lượt trả lời). **Cách sửa / đề xuất:** nói rõ ràng gần micro hơn, giữ `AGENT_LANGUAGE=vi`, hoặc thử `STT_PROVIDER=deepgram` (`nova-2`/`nova-3`) nếu cần ổn định hơn cho tiếng Việt.
 2. **STT nghe nhầm từ khóa đồng âm ("mất" → "mứt" ở phiên #0, "xin hoãn thi" → "sinh hoạt thi" ở câu 9):** Khi từ khóa chính bị sai, `search_knowledge` (dựa trên khớp từ khóa + bigram) có thể bị tụt điểm dưới `KB_MIN_SCORE`. **Cách sửa / đề xuất:** bổ sung từ đồng nghĩa phổ biến vào `knowledge/faq.md` (đã làm ở CP3) hoặc nâng cấp lên bài nâng cao A (tìm kiếm bằng embedding) để chịu lỗi chính tả/âm tiết tốt hơn.
 3. **Độ trễ STT tăng đột biến (~9s ở giữa phiên 13 câu):** Trên biểu đồ Metrics của phiên `d1187331`, TTFB của `OpenAISTTService` tăng từ ~1.7s lên ~9s ở vài lượt khiến độ trễ trung bình lên 4.75s. **Nguyên nhân:** biến động mạng / phản hồi API của OpenAI STT. **Đề xuất:** đo thêm bằng observer tự động (bài nâng cao C) để tách biệt thời gian mạng và thời gian xử lý từng lượt.
+
+## 5. Đánh giá phần nâng cao (Bonus B & C)
+
+- **Bonus C (`LatencyObserver` + `voice-agent latency`):**
+  - Đã kiểm thử unit/integration (`tests/test_latency.py`, 3/3 pass) và đo thực tế qua giọng nói ở phiên `logs/transcript-ed0b4650.jsonl` (9 lượt).
+  - Kết quả `voice-agent latency logs/transcript-*.jsonl`: `Số lượt: 9 (từ 8 file) | Trung bình: 3.120s | p90: 5.025s` (TTFB trên Metrics: STT `1,325.3 ms`, LLM `774.9 ms`, TTS `615 ms`; các file log cũ trước khi bật observer được bỏ qua an toàn).
+- **Bonus B (`get_schedule`):**
+  - Đã kiểm thử bằng `tests/test_schedule_tool.py` (3/3 pass) và xác minh trực tiếp qua giọng nói trong `logs/transcript-ed0b4650.jsonl`:
+    - *"Hôm nay có lịch học vụ gì?"* → gọi `get_schedule("today")`, trả lời đúng 2 sự kiện ngày `2026-12-13` (`latency_s=5.025`).
+    - *"Ngày mai..."* → gọi `get_schedule("tomorrow")`, trả lời đúng 2 sự kiện ngày `2026-12-14` (`latency_s=3.885`).
+    - *"Ngày 21 tháng 12 năm 2026 có lịch gì?"* → gọi `get_schedule("2026-12-21")`, trả lời đúng hạn cuối đóng học phí (`latency_s=3.016`).
+    - *"Ngày 30 tháng 12 năm 2026 có lịch gì?"* → `found=false`, từ chối lịch sự (`latency_s=4.219`).
+    - *"Mỗi kỳ được đăng ký tối đa bao nhiêu tín chỉ?"* → gọi `search_knowledge`, trả lời đúng `24 tín chỉ` (`latency_s=3.377`).
+    - *"Giá vé máy bay hôm nay là bao nhiêu?"* → từ chối ngoài phạm vi (`latency_s=1.912`).

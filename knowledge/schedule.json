@@ -1,0 +1,40 @@
+{
+  "2026-12-13": [
+    {
+      "time": "08:00 - 11:30",
+      "title": "Hạn chót nộp đơn phúc khảo bài thi đợt 1",
+      "location": "Cổng sinh viên trực tuyến"
+    },
+    {
+      "time": "14:00 - 16:30",
+      "title": "Tư vấn đăng ký tín chỉ học kỳ mới",
+      "location": "Phòng Đào tạo A102"
+    }
+  ],
+  "2026-12-14": [
+    {
+      "time": "08:30 - 17:00",
+      "title": "Mở cổng đăng ký học phần học kỳ Xuân",
+      "location": "Cổng thông tin đào tạo"
+    },
+    {
+      "time": "09:00 - 11:00",
+      "title": "Tiếp nhận hồ sơ xin cấp lại thẻ sinh viên",
+      "location": "Phòng Công tác sinh viên B105"
+    }
+  ],
+  "2026-12-15": [
+    {
+      "time": "08:00 - 16:00",
+      "title": "Nộp chứng chỉ ngoại ngữ chuẩn đầu ra đợt tháng 12",
+      "location": "Phòng Đào tạo A102"
+    }
+  ],
+  "2026-12-21": [
+    {
+      "time": "09:00 - 17:00",
+      "title": "Hạn cuối đóng học phí đợt bổ sung",
+      "location": "Phòng Tài chính hoặc chuyển khoản"
+    }
+  ]
+}
