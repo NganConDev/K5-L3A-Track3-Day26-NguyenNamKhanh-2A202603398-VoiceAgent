@@ -10,7 +10,7 @@ Hỏi bằng **giọng nói** toàn bộ câu trong `eval/questions.json` (cấu
 Dán kết quả dòng cuối của `voice-agent eval`:
 
 ```text
-TODO
+Retrieval accuracy: 100% (18/18)
 ```
 
 ## 2. Kết quả bằng giọng nói
